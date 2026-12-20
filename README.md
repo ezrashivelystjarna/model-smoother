@@ -79,4 +79,4 @@ Sources and checks: [samples/SOURCES.md](samples/SOURCES.md).
 
 ## Support
 
-Planned: GitHub Issues only (to be confirmed).
+Support: GitHub Issues only.

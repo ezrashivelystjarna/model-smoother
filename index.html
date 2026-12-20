@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Smoother</title>
+<meta name="description" content="Smooth or brush a 3D model (STL, OBJ or PLY) in your browser. Nothing is uploaded.">
+<link rel="preload" href="vendor/fournee/fonts/inter/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/fournee/dist/frosting.css">
+<link rel="stylesheet" href="vendor/fournee/dist/fontdant-fonts.css">
+<link rel="stylesheet" href="vendor/fournee/dist/fontdant.css">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="view" aria-label="3D view">
+  <div id="bar" aria-hidden="true"><div></div></div>
+  <div id="status" class="fd-ui" role="status" aria-live="polite">Open a model, or try a sample.</div>
+</main>
+<aside aria-label="Controls">
+  <h1 class="fd-heading-md">Model Smoother</h1>
+  <p class="fd-body-sm">Rounds off the tops and leaves the grooves alone, everywhere or only where you paint. Your model never leaves this computer: nothing is uploaded.</p>
+
+  <details class="guide" open>
+    <summary class="fd-ui">How to use it</summary>
+    <ol class="fd-caption">
+      <li>Open an STL, OBJ or PLY file (or drag it onto the view), or try a sample.</li>
+      <li>Press Smooth. Use Undo to step back.</li>
+      <li>To work on one spot: turn the brush on, paint it, then press Smooth or Shave.</li>
+      <li>Press Save as STL. The file keeps its real size and position, in millimetres.</li>
+    </ol>
+    <p class="fd-caption"><a href="about.html">More about this tool, privacy and credits</a></p>
+  </details>
+
+  <div class="row"><button id="openBtn" class="primary fd-ui--button">Open a model</button></div>
+  <div class="row">
+    <button id="sampleBrain" class="fd-ui--button">Try the sample brain</button>
+    <button id="sampleStone" class="fd-ui--button">Try the sample stone</button>
+  </div>
+  <p class="fd-caption" id="info">STL, OBJ or PLY. You can also drag a file onto the view.</p>
+
+  <div class="ctl fd-ui">
+    <label for="strength"><span>Strength</span><span id="strengthV"></span></label>
+    <input id="strength" type="range" min="0.1" max="0.7" step="0.05" value="0.4">
+    <div class="hint fd-caption">How far each pass moves the surface.</div>
+  </div>
+  <div class="ctl fd-ui">
+    <label for="passes"><span>Passes</span><span id="passesV"></span></label>
+    <input id="passes" type="range" min="1" max="80" step="1" value="20">
+    <div class="hint fd-caption">More passes smooth bigger bumps.</div>
+  </div>
+  <div class="ctl fd-ui">
+    <label for="protect"><span>Protect the grooves</span><span id="protectV"></span></label>
+    <input id="protect" type="range" min="0" max="100" step="5" value="85">
+    <div class="hint fd-caption">100% leaves the grooves completely untouched. 0% smooths everything the same.</div>
+  </div>
+  <div class="ctl fd-ui">
+    <label for="scale"><span>What counts as a groove</span><span id="scaleV"></span></label>
+    <input id="scale" type="range" min="2" max="30" step="1" value="12">
+    <div class="hint fd-caption">Low: tiny dips count. High: only the big folds count.</div>
+  </div>
+  <label class="check fd-ui"><input id="keep" type="checkbox" checked> Keep the size (stops it shrinking)</label>
+
+  <div class="row">
+    <button id="apply" class="primary fd-ui--button" disabled>Smooth</button>
+    <button id="undo" class="fd-ui--button" disabled>Undo</button>
+    <button id="reset" class="fd-ui--button" disabled>Start over</button>
+  </div>
+  <hr>
+  <h2 class="fd-ui">Brush</h2>
+  <div class="row tight">
+    <button id="brush" class="fd-ui--button" aria-pressed="false">Brush is off</button>
+    <button id="clearPaint" class="fd-ui--button" disabled>Clear paint</button>
+  </div>
+  <div class="row">
+    <button id="shave" class="fd-ui--button" disabled>Shave off painted bump</button>
+  </div>
+  <p class="fd-caption">Shave: paint over a bump or ledge, a little past its edge, and press it. Everything that sticks out above the surface around it is cut down level. Press again to go further; Undo takes it back.</p>
+  <p class="fd-caption" id="brushHow">Turn the brush on, paint the spots you want smoothed, then press Smooth.</p>
+  <div class="ctl fd-ui">
+    <label for="brushSize"><span>Brush size</span><span id="brushSizeV"></span></label>
+    <input id="brushSize" type="range" min="3" max="40" step="1" value="12">
+  </div>
+  <div class="ctl fd-ui">
+    <label for="protectPaint"><span>Protect grooves where painted</span><span id="protectPaintV"></span></label>
+    <input id="protectPaint" type="range" min="0" max="100" step="5" value="25">
+    <div class="hint fd-caption">Lower than the main setting, so stepped layers get smoothed too.</div>
+  </div>
+  <label class="check fd-ui"><input id="onlyPaint" type="checkbox"> Smooth only where I painted</label>
+  <hr>
+  <label class="check fd-ui"><input id="showMap" type="checkbox"> Show tops and grooves in colour</label>
+  <div class="legend fd-caption" id="legend" hidden>
+    <div><span id="swTop"></span>tops (get smoothed)</div>
+    <div><span id="swGroove"></span>grooves (protected)</div>
+  </div>
+  <label class="check fd-ui"><input id="showOrig" type="checkbox"> Show the original instead</label>
+  <hr>
+  <h2 class="fd-ui">Moving around</h2>
+  <div class="row tight">
+    <button id="modeFree" class="primary fd-ui--button">Free spin</button>
+    <button id="modeTurn" class="fd-ui--button">Turntable</button>
+  </div>
+  <p class="fd-caption" id="howTo"></p>
+  <div class="row">
+    <button class="fd-ui--button" data-view="left">Left</button>
+    <button class="fd-ui--button" data-view="right">Right</button>
+    <button class="fd-ui--button" data-view="front">Front</button>
+    <button class="fd-ui--button" data-view="back">Back</button>
+    <button class="fd-ui--button" data-view="top">Top</button>
+    <button class="fd-ui--button" data-view="bottom">Bottom</button>
+  </div>
+  <hr>
+  <div class="row"><button id="save" class="primary fd-ui--button" disabled>Save as STL</button></div>
+  <p class="fd-caption">Saves to your Downloads folder at real size, in millimetres, ready to print.</p>
+  <hr>
+  <footer>
+    <p class="fd-caption notice" id="disclaimer">For education and display only. Not a medical device. Not for diagnosis or treatment.</p>
+    <p class="fd-caption notice">Apache-2.0. <a href="about.html">About, privacy and credits</a></p>
+  </footer>
+  <input id="file" type="file" accept=".stl,.obj,.ply" hidden aria-label="Choose a model file">
+</aside>
+</body>
+</html>

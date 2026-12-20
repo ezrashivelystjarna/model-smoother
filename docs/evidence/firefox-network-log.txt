@@ -1,0 +1,8 @@
+http://LOCAL/
+http://LOCAL/vendor/fournee/fonts/inter/inter-latin-wght.woff2
+http://LOCAL/vendor/fournee/dist/frosting.css
+http://LOCAL/vendor/fournee/dist/fontdant-fonts.css
+http://LOCAL/vendor/fournee/dist/fontdant.css
+http://LOCAL/styles.css
+http://LOCAL/app.js
+http://LOCAL/samples/sample-stone.stl

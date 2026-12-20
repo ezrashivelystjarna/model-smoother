@@ -1,0 +1,430 @@
+{
+ "when": "2026-12-20T23:13:37.984Z",
+ "engines": [
+  "chromium",
+  "firefox",
+  "webkit"
+ ],
+ "results": [
+  {
+   "ok": true,
+   "msg": "chromium: page is served with the exact CSP",
+   "extra": "default-src 'self'; connect-src 'self'"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: not-for-diagnosis line visible on the page"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: stone sample loaded",
+   "extra": "sample-stone: 6.1 × 5.3 × 5.3 cm, 81,920 triangles."
+  },
+  {
+   "ok": true,
+   "msg": "chromium: painting enables Shave"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: \"Smooth only where I painted\" turned on by painting"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: shave moved points",
+   "extra": "Shaved 399 points down level. Press again to go further, or Undo."
+  },
+  {
+   "ok": true,
+   "msg": "chromium: Undo is available after edits"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: 80-byte header is exactly \"model-smoother export\"",
+   "extra": "model-smoother export"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: original file name is not in the header"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: stone export is watertight (input watertight=true)"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: stone bounding box within 0.1 mm",
+   "extra": {
+    "maxDeltaMm": 0
+   }
+  },
+  {
+   "ok": true,
+   "msg": "chromium: stone volume within 1%",
+   "extra": {
+    "percent": 0.036,
+    "before": 86.69,
+    "after": 86.66
+   }
+  },
+  {
+   "ok": true,
+   "msg": "chromium: the export really differs from the input",
+   "extra": {
+    "pointsChanged": 1006
+   }
+  },
+  {
+   "ok": true,
+   "msg": "chromium: same triangle count",
+   "extra": {
+    "n": 81920
+   }
+  },
+  {
+   "ok": true,
+   "msg": "chromium: download is named after the model",
+   "extra": "sample-stone-smoothed.stl"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: whole-model smooth keeps watertight and volume within 1%",
+   "extra": {
+    "volPct": 0.001,
+    "boxDeltaMm": 0.195
+   }
+  },
+  {
+   "ok": true,
+   "msg": "chromium: off-origin fetch is blocked"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: CSP violation reported for the off-origin fetch (connect-src)",
+   "extra": [
+    {
+     "directive": "connect-src",
+     "blocked": "https://example.com/probe.txt"
+    },
+    {
+     "directive": "script-src-elem",
+     "blocked": "inline"
+    },
+    {
+     "directive": "img-src",
+     "blocked": "https://example.com/probe.png"
+    }
+   ]
+  },
+  {
+   "ok": true,
+   "msg": "chromium: off-origin image and inline script are blocked too",
+   "extra": {
+    "inlineRan": false
+   }
+  },
+  {
+   "ok": true,
+   "msg": "chromium: no request left the page's own origin (network log)",
+   "extra": {
+    "total": 9,
+    "offOrigin": []
+   }
+  },
+  {
+   "ok": true,
+   "msg": "chromium: no page errors",
+   "extra": []
+  },
+  {
+   "ok": true,
+   "msg": "chromium: brain export really differs from the input"
+  },
+  {
+   "ok": true,
+   "msg": "chromium: brain export is watertight (input watertight)",
+   "extra": {
+    "triangles": 361774
+   }
+  },
+  {
+   "ok": true,
+   "msg": "chromium: brain bounding box within 0.1 mm",
+   "extra": {
+    "maxDeltaMm": 0
+   }
+  },
+  {
+   "ok": true,
+   "msg": "chromium: brain volume within 1%",
+   "extra": {
+    "percent": 0.0115
+   }
+  },
+  {
+   "ok": true,
+   "msg": "chromium: whole-brain smooth stays watertight, volume within 1%",
+   "extra": {
+    "volPct": 0.0001,
+    "boxDeltaMm": 0.688
+   }
+  },
+  {
+   "ok": true,
+   "msg": "firefox: page is served with the exact CSP",
+   "extra": "default-src 'self'; connect-src 'self'"
+  },
+  {
+   "ok": true,
+   "msg": "firefox: not-for-diagnosis line visible on the page"
+  },
+  {
+   "ok": true,
+   "msg": "firefox: stone sample loaded",
+   "extra": "sample-stone: 6.1 × 5.3 × 5.3 cm, 81,920 triangles."
+  },
+  {
+   "ok": true,
+   "msg": "firefox: painting enables Shave"
+  },
+  {
+   "ok": true,
+   "msg": "firefox: \"Smooth only where I painted\" turned on by painting"
+  },
+  {
+   "ok": true,
+   "msg": "firefox: shave moved points",
+   "extra": "Shaved 405 points down level. Press again to go further, or Undo."
+  },
+  {
+   "ok": true,
+   "msg": "firefox: Undo is available after edits"
+  },
+  {
+   "ok": true,
+   "msg": "firefox: 80-byte header is exactly \"model-smoother export\"",
+   "extra": "model-smoother export"
+  },
+  {
+   "ok": true,
+   "msg": "firefox: original file name is not in the header"
+  },
+  {
+   "ok": true,
+   "msg": "firefox: stone export is watertight (input watertight=true)"
+  },
+  {
+   "ok": true,
+   "msg": "firefox: stone bounding box within 0.1 mm",
+   "extra": {
+    "maxDeltaMm": 0
+   }
+  },
+  {
+   "ok": true,
+   "msg": "firefox: stone volume within 1%",
+   "extra": {
+    "percent": 0.036,
+    "before": 86.69,
+    "after": 86.66
+   }
+  },
+  {
+   "ok": true,
+   "msg": "firefox: the export really differs from the input",
+   "extra": {
+    "pointsChanged": 1009
+   }
+  },
+  {
+   "ok": true,
+   "msg": "firefox: same triangle count",
+   "extra": {
+    "n": 81920
+   }
+  },
+  {
+   "ok": true,
+   "msg": "firefox: download is named after the model",
+   "extra": "sample-stone-smoothed.stl"
+  },
+  {
+   "ok": true,
+   "msg": "firefox: whole-model smooth keeps watertight and volume within 1%",
+   "extra": {
+    "volPct": 0.001,
+    "boxDeltaMm": 0.195
+   }
+  },
+  {
+   "ok": true,
+   "msg": "firefox: off-origin fetch is blocked"
+  },
+  {
+   "ok": true,
+   "msg": "firefox: CSP violation reported for the off-origin fetch (connect-src)",
+   "extra": [
+    {
+     "directive": "connect-src",
+     "blocked": "https://example.com/probe.txt"
+    },
+    {
+     "directive": "script-src-elem",
+     "blocked": "inline"
+    },
+    {
+     "directive": "img-src",
+     "blocked": "https://example.com/probe.png"
+    }
+   ]
+  },
+  {
+   "ok": true,
+   "msg": "firefox: off-origin image and inline script are blocked too",
+   "extra": {
+    "inlineRan": false
+   }
+  },
+  {
+   "ok": true,
+   "msg": "firefox: no request left the page's own origin (network log)",
+   "extra": {
+    "total": 8,
+    "offOrigin": []
+   }
+  },
+  {
+   "ok": true,
+   "msg": "firefox: no page errors",
+   "extra": []
+  },
+  {
+   "ok": true,
+   "msg": "webkit: page is served with the exact CSP",
+   "extra": "default-src 'self'; connect-src 'self'"
+  },
+  {
+   "ok": true,
+   "msg": "webkit: not-for-diagnosis line visible on the page"
+  },
+  {
+   "ok": true,
+   "msg": "webkit: stone sample loaded",
+   "extra": "sample-stone: 6.1 × 5.3 × 5.3 cm, 81,920 triangles."
+  },
+  {
+   "ok": true,
+   "msg": "webkit: painting enables Shave"
+  },
+  {
+   "ok": true,
+   "msg": "webkit: \"Smooth only where I painted\" turned on by painting"
+  },
+  {
+   "ok": true,
+   "msg": "webkit: shave moved points",
+   "extra": "Shaved 399 points down level. Press again to go further, or Undo."
+  },
+  {
+   "ok": true,
+   "msg": "webkit: Undo is available after edits"
+  },
+  {
+   "ok": true,
+   "msg": "webkit: 80-byte header is exactly \"model-smoother export\"",
+   "extra": "model-smoother export"
+  },
+  {
+   "ok": true,
+   "msg": "webkit: original file name is not in the header"
+  },
+  {
+   "ok": true,
+   "msg": "webkit: stone export is watertight (input watertight=true)"
+  },
+  {
+   "ok": true,
+   "msg": "webkit: stone bounding box within 0.1 mm",
+   "extra": {
+    "maxDeltaMm": 0
+   }
+  },
+  {
+   "ok": true,
+   "msg": "webkit: stone volume within 1%",
+   "extra": {
+    "percent": 0.036,
+    "before": 86.69,
+    "after": 86.66
+   }
+  },
+  {
+   "ok": true,
+   "msg": "webkit: the export really differs from the input",
+   "extra": {
+    "pointsChanged": 1006
+   }
+  },
+  {
+   "ok": true,
+   "msg": "webkit: same triangle count",
+   "extra": {
+    "n": 81920
+   }
+  },
+  {
+   "ok": true,
+   "msg": "webkit: download is named after the model",
+   "extra": "sample-stone-smoothed.stl"
+  },
+  {
+   "ok": true,
+   "msg": "webkit: whole-model smooth keeps watertight and volume within 1%",
+   "extra": {
+    "volPct": 0.001,
+    "boxDeltaMm": 0.195
+   }
+  },
+  {
+   "ok": true,
+   "msg": "webkit: off-origin fetch is blocked"
+  },
+  {
+   "ok": true,
+   "msg": "webkit: CSP violation reported for the off-origin fetch (connect-src)",
+   "extra": [
+    {
+     "directive": "connect-src",
+     "blocked": "https://example.com/probe.txt"
+    },
+    {
+     "directive": "img-src",
+     "blocked": "https://example.com/probe.png"
+    },
+    {
+     "directive": "script-src-elem",
+     "blocked": "inline"
+    }
+   ]
+  },
+  {
+   "ok": true,
+   "msg": "webkit: off-origin image and inline script are blocked too",
+   "extra": {
+    "inlineRan": false
+   }
+  },
+  {
+   "ok": true,
+   "msg": "webkit: no request left the page's own origin (network log)",
+   "extra": {
+    "total": 8,
+    "offOrigin": []
+   }
+  },
+  {
+   "ok": true,
+   "msg": "webkit: no page errors",
+   "extra": []
+  }
+ ]
+}

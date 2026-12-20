@@ -1,0 +1,4 @@
+Fournee copied from commit 6ec446e (6ec446ecea9333d9d49769c4a637c4427b798278) on 2026-12-20
+Source: C:/dev/GitHub/fournee (fournee/fournee)
+Files: frosting/dist/frosting.css, fontdant/dist/fontdant.css, fontdant/dist/fontdant-fonts.css, fontdant/fonts/inter, fontdant/fonts/jetbrains-mono, LICENSE
+Fonts: Inter and JetBrains Mono, SIL OFL 1.1, self-hosted (see fonts/*/LICENSE.txt). Do not edit these files; re-run this script.

@@ -1,0 +1,13 @@
+Model Smoother
+Copyright 2026 The Model Smoother authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software developed elsewhere and copied into vendor/:
+- three.js 0.170.0, MIT, Copyright 2010-2024 three.js authors
+- three-mesh-bvh 0.8.3, MIT, Copyright 2018 Garrett Johnson
+- Fournee, MIT, Copyright 2026 The Fournee authors
+- Inter, SIL Open Font License 1.1, Copyright 2020 The Inter Project Authors
+- JetBrains Mono, SIL Open Font License 1.1, Copyright 2020 The JetBrains Mono Project Authors
+- smoothing-core, Apache-2.0 (shared with this project's authors)
+Their licence texts are kept next to the copies.

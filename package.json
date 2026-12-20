@@ -1,0 +1,24 @@
+{
+  "name": "model-smoother",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smooth or brush a 3D model (STL, OBJ, PLY) in the browser. Nothing leaves your computer.",
+  "type": "module",
+  "scripts": {
+    "vendor:core": "node scripts/vendor-core.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test:unit": "node --test \"test/unit/*.test.js\"",
+    "test:text": "node --test test/text.test.js",
+    "test:e2e": "node test/e2e.mjs",
+    "test": "node scripts/build.mjs && node --test \"test/unit/*.test.js\" test/text.test.js && node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "lighthouse": "13.9.1",
+    "playwright-core": "1.65.0",
+    "three": "0.170.0",
+    "three-mesh-bvh": "0.8.3"
+  },
+  "license": "Apache-2.0"
+}

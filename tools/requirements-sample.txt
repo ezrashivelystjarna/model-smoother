@@ -1,0 +1,4 @@
+trimesh==5.2.5
+numpy==2.5.5
+scipy==1.18.1
+scikit-image==0.25.2

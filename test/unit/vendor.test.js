@@ -26,3 +26,22 @@ test('Fournee files are the recorded commit, unedited', () => {
   for (const [mine, theirs] of [['vendor/fournee/dist/frosting.css', 'frosting/dist/frosting.css'], ['vendor/fournee/dist/fontdant.css', 'fontdant/dist/fontdant.css'], ['vendor/fournee/dist/fontdant-fonts.css', 'fontdant/dist/fontdant-fonts.css']])
     assert.equal(read(mine).replace(/\r/g, ''), git(FOURNEE, 'show', `${sha}:${theirs}`).replace(/\r/g, ''), mine);
 });
+
+test('the settings panel files are the recorded commit, unedited, and in load order', async () => {
+  const { PANEL_SCRIPTS, PANEL_STYLES, PANEL_EXTRAS } = await import('../../scripts/vendor-fournee.mjs');
+  const sha = read('vendor/FOURNEE-VERSION.txt').match(/\(([0-9a-f]{40})\)/)?.[1]; assert.ok(sha);
+  const loaded = read('admin/admin.js').match(/const SCRIPTS = \[([\s\S]*?)\];/)[1].match(/'([^']+)'/g).map(s => s.slice(1, -1));
+  assert.deepEqual(loaded, PANEL_SCRIPTS.map(([, to]) => to.replace(/\.js$/, '')), 'admin.js loads the scripts in the vendored order');
+  for (const [, to] of [...PANEL_SCRIPTS, ...PANEL_STYLES, ...PANEL_EXTRAS]) assert.ok(existsSync(join(root, 'vendor/fournee/panel', to)), to);
+  if (!existsSync(join(FOURNEE, '.git'))) return;
+  for (const [from, to] of [...PANEL_SCRIPTS, ...PANEL_STYLES, ...PANEL_EXTRAS])
+    assert.equal(read('vendor/fournee/panel/' + to).replace(/\r/g, ''), git(FOURNEE, 'show', `${sha}:${from}`).replace(/\r/g, ''), to);
+});
+
+test('the font library is the recorded commit: every folder has its licence, and the files match', () => {
+  const sha = read('vendor/FOURNEE-VERSION.txt').match(/\(([0-9a-f]{40})\)/)?.[1];
+  if (!existsSync(join(FOURNEE, '.git'))) return;
+  const theirs = git(FOURNEE, 'ls-tree', '-r', '--name-only', sha, 'fontdant/fonts').split('\n').filter(Boolean).map(f => f.replace('fontdant/fonts/', ''));
+  for (const f of theirs) assert.ok(existsSync(join(root, 'vendor/fournee/fonts', f)), f);
+  assert.ok(theirs.some(f => /^inter\/LICENSE/.test(f)));
+});

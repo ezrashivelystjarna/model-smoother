@@ -48,6 +48,15 @@ node scripts/serve.mjs
 
 Then open the address it prints (`http://127.0.0.1:8765/`). The small server only listens on your own computer and sends the same headers as the deployed site. Opening `index.html` straight from the folder does not work: browsers do not run modules from `file://`.
 
+## Set the look (owner only)
+
+The public page has no settings button. Its colours and type come from one file, `look.css`, loaded after the Fournee base styles (empty means the Fournee defaults). Only the owner sets it, from a private editor that is never deployed:
+
+- Double-click `_for-ezra/set-look.cmd`. It starts a small local server (127.0.0.1 only), opens Chrome on `admin/`, and stops the server when you close that window.
+- In the editor, the Fournee settings button (top right) opens the right-hand drawer with the four steps. The page behind it changes live; closing without Publish puts the published look back; Publish writes `look.css` (and `look.json`, to carry on editing) into this folder.
+- Commit `look.css` and `look.json`, then deploy as usual. `node scripts/make-site.mjs` builds the folder to deploy (`dist/site`): it leaves out `admin/`, the panel scripts and every font the look does not use.
+- Panel files and the font library are copied from Fournee by `npm run vendor:fournee` (commit in `vendor/FOURNEE-VERSION.txt`); never edit them.
+
 ## Develop and test
 
 ```

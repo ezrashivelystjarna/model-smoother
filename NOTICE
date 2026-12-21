@@ -9,5 +9,7 @@ This product includes software developed elsewhere and copied into vendor/:
 - Fournee, MIT, Copyright 2026 The Fournee authors
 - Inter, SIL Open Font License 1.1, Copyright 2020 The Inter Project Authors
 - JetBrains Mono, SIL Open Font License 1.1, Copyright 2020 The JetBrains Mono Project Authors
+- Fournee settings panel (scripts and stylesheets), MIT, copied into vendor/fournee/panel/. Used only by the private look editor (admin/); never deployed.
+- Fournee font library, copied into vendor/fournee/fonts/ (each folder keeps its own LICENSE.txt and source.json). 62 of the 63 families are licensed under the SIL Open Font License 1.1, each with the copyright line of its own project authors (for example Lora, Roboto, Oswald, Source Sans 3, IBM Plex). Permanent Marker is Apache-2.0. Only the font files that the published look names (look.css), plus Inter and JetBrains Mono, are deployed; the licence files travel with them. The rest stay in the repository for the private look editor.
 - smoothing-core, Apache-2.0 (shared with this project's authors)
 Their licence texts are kept next to the copies.

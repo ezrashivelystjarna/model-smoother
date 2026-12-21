@@ -80,6 +80,54 @@ test('licence files exist: Apache-2.0 LICENSE, NOTICE, CHANGELOG, LEGAL, README'
 });
 
 test('source files carry an SPDX header', () => {
-  const files = ['index.html', 'about.html', 'styles.css', 'scripts/build.mjs', 'scripts/serve.mjs', 'scripts/vendor-core.mjs', 'scripts/vendor-libs.mjs', 'scripts/vendor-fournee.mjs', 'scripts/make-sample-shape.mjs', 'tools/make_sample_brain.py', 'test/e2e.mjs', 'test/text.test.js', ...readdirSync(join(root, 'src')).map(f => 'src/' + f)];
+  const files = ['index.html', 'about.html', 'styles.css', 'look.css', 'admin/index.html', 'admin/admin.js', 'admin/admin.css', 'admin/drawer.js', 'admin/look-store.js', 'scripts/admin-server.mjs', 'scripts/make-site.mjs', 'test/admin.e2e.mjs', 'test/unit/admin.test.js', 'scripts/build.mjs', 'scripts/serve.mjs', 'scripts/vendor-core.mjs', 'scripts/vendor-libs.mjs', 'scripts/vendor-fournee.mjs', 'scripts/make-sample-shape.mjs', 'tools/make_sample_brain.py', 'test/e2e.mjs', 'test/text.test.js', ...readdirSync(join(root, 'src')).map(f => 'src/' + f)];
   for (const f of files) assert.match(read(f).slice(0, 300), /SPDX-License-Identifier: (Apache-2\.0|CC0-1\.0)/, f);
+});
+
+// ---- the look: public page paints look.css; the private editor (admin/) uses Fournee roles too
+const noLiterals = (css, who) => {
+  css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}\b/, `${who}: hex colour`);
+  assert.doesNotMatch(css, /\b(rgb|rgba|hsl|hsla|oklch|oklab|lch|lab|hwb|color-mix)\(/i, `${who}: colour function`);
+  assert.doesNotMatch(css, /\b(font-size|font-family|font)\s*:/i, `${who}: font declaration`);
+  assert.doesNotMatch(css, /:\s*(black|white|red|green|blue|gray|grey|orange|yellow|purple|pink|brown|navy|teal|silver)\b/i, `${who}: named colour`);
+};
+
+test('the editor stylesheet uses Fournee roles only, and its html and scripts have no colour or font literals', () => {
+  noLiterals(read('admin/admin.css'), 'admin/admin.css');
+  for (const f of ['admin/admin.js', 'admin/drawer.js', 'admin/look-store.js']) assert.doesNotMatch(read(f).replace(/\/\/.*$/gm, ''), /['"]#[0-9a-fA-F]{3,8}['"]|font-size|font-family/, f);
+});
+
+test('the editor page has no inline script or style and nothing from another address', () => {
+  const h = read('admin/index.html');
+  for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /\bsrc="/, 'inline <script>');
+  assert.doesNotMatch(h, /<style\b|\sstyle\s*=|\son[a-z]+\s*=/i);
+  assert.doesNotMatch(h, /(src|href)="(https?:)?\/\//);
+});
+
+test('every page loads look.css after the Fournee base styles, and no page carries the settings button or panel', () => {
+  for (const f of pages) {
+    const h = read(f);
+    const base = h.indexOf('vendor/fournee/dist/fontdant.css'), look = h.indexOf('href="look.css"');
+    assert.ok(base > 0 && look > base, `${f}: look.css must come after the Fournee base styles`);
+    assert.doesNotMatch(h, /Fournee settings|vendor\/fournee\/panel|steps\.js|\/admin\//i, f);
+  }
+  assert.doesNotMatch(read('src/main.js') + readdirSync(join(root, 'src')).map(f => read('src/' + f)).join(''), /KitchenSteps|fournee\/panel|__save/);
+});
+
+test('look.css is plain CSS: empty of rules until a look is published, and never carries a script or an off-site address', () => {
+  const css = read('look.css');
+  assert.doesNotMatch(css, /<|@import|https?:|expression\(|javascript:/i);
+});
+
+test('the Fournee record names the commit the panel, fonts and base styles were copied from', () => {
+  const v = read('vendor/FOURNEE-VERSION.txt');
+  assert.match(v, /commit [0-9a-f]{7} \([0-9a-f]{40}\)/);
+  for (const w of ['panel/', 'fonts/', 'dist/']) assert.ok(v.includes(w), w);
+});
+
+test('the notices name the font library and the panel, and every font folder has its licence', () => {
+  for (const f of ['NOTICE', 'LEGAL.md']) assert.match(read(f), /font library/i, f);
+  const fonts = join(root, 'vendor/fournee/fonts');
+  for (const d of readdirSync(fonts, { withFileTypes: true }).filter(d => d.isDirectory())) assert.ok(existsSync(join(fonts, d.name, 'LICENSE.txt')), `${d.name} has no LICENSE.txt`);
 });

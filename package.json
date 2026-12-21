@@ -6,12 +6,16 @@
   "type": "module",
   "scripts": {
     "vendor:core": "node scripts/vendor-core.mjs",
+    "vendor:fournee": "node scripts/vendor-fournee.mjs",
+    "admin": "node scripts/admin-server.mjs",
+    "make-site": "node scripts/make-site.mjs",
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
     "test:unit": "node --test \"test/unit/*.test.js\"",
     "test:text": "node --test test/text.test.js",
     "test:e2e": "node test/e2e.mjs",
-    "test": "node scripts/build.mjs && node --test \"test/unit/*.test.js\" test/text.test.js && node test/e2e.mjs"
+    "test:admin": "node test/admin.e2e.mjs",
+    "test": "node scripts/build.mjs && node --test \"test/unit/*.test.js\" test/text.test.js && node test/e2e.mjs && node test/admin.e2e.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

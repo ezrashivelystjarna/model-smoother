@@ -13,7 +13,8 @@ function reply(name, body, status, source, method) {
     status,
     headers: {
       'content-type': TYPES[name],
-      'cache-control': `public, max-age=${MAX_AGE}`,
+      // private: the zone's Browser Cache TTL would stretch a public max-age to hours; it leaves private alone
+      'cache-control': `private, max-age=${MAX_AGE}`,
       'x-content-type-options': 'nosniff',
       'referrer-policy': 'no-referrer',
       'x-look-source': source,

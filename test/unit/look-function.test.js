@@ -18,7 +18,7 @@ test('nothing saved: the static look.css, as CSS, with a short cache', async () 
   const r = await lookCss(ctx('/look.css', kv({})));
   assert.equal(await r.text(), staticCss);
   assert.match(r.headers.get('content-type'), /^text\/css/);
-  assert.equal(r.headers.get('cache-control'), 'public, max-age=60');
+  assert.equal(r.headers.get('cache-control'), 'private, max-age=60');
   assert.equal(r.headers.get('x-look-source'), 'static');
 });
 

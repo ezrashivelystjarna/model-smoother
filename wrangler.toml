@@ -1,0 +1,11 @@
+# Cloudflare Pages project model-smoother. Build: node scripts/make-site.mjs (makes dist/site). Deploy from this folder,
+# so wrangler finds functions/ (it serves /look.css and /look.json from the tools admin's store, falling back to the
+# static files): npx wrangler pages deploy dist/site --project-name model-smoother --branch main
+name = "model-smoother"
+pages_build_output_dir = "dist/site"
+compatibility_date = "2026-04-01"
+
+# tools-look: the looks saved in the private tools admin (keys model-smoother/look.css and model-smoother/look.json)
+[[kv_namespaces]]
+binding = "LOOK"
+id = "b0be95907f5549e99b8ffcdc6084807c"

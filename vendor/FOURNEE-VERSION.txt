@@ -2,4 +2,4 @@ Fournee copied from commit 6ec446e (6ec446ecea9333d9d49769c4a637c4427b798278) on
 Source: C:/dev/GitHub/fournee (fournee/fournee)
 Files: dist/ (frosting.css, fontdant.css, fontdant-fonts.css), fonts/ (the whole font library, each folder with its licence), panel/ (22 scripts in load order, 4 stylesheets, metrics.js), LICENSE
 Fonts: SIL Open Font Licence 1.1 and similar open licences, one LICENSE.txt per folder under fonts/ (see NOTICE). Do not edit these files; re-run this script.
-Deploy: only dist/ and the fonts a published look uses go to the public site; panel/ and the rest of fonts/ stay in the repo (scripts/make-site.mjs).
+Deploy: dist/ and the whole fonts/ library go to the public site (a look saved in the tools admin may use any face); panel/ stays in the repo (scripts/make-site.mjs).

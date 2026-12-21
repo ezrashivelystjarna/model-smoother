@@ -2,7 +2,7 @@
 
 For education and display only. Not a medical device. Not for diagnosis or treatment.
 
-Smooth or brush a 3D model in your browser. Open an STL, OBJ or PLY file, round off the bumps on the tops while leaving the grooves alone (everywhere, or only where you paint), shave off a painted bump, and save a binary STL at the same size and position. Nothing to install, and **your model never leaves your computer**: the page is static files only, has no server code, and is told by the browser to talk to nobody but its own address.
+Smooth or brush a 3D model in your browser. Open an STL, OBJ or PLY file, round off the bumps on the tops while leaving the grooves alone (everywhere, or only where you paint), shave off a painted bump, and save a binary STL at the same size and position. Nothing to install, and **your model never leaves your computer**: the page is static files plus one small piece of server code that only picks the page's colours and fonts (`look.css`), and it is told by the browser to talk to nobody but its own address.
 
 ![The Model Smoother with the sample brain open](docs/screenshot-brain.png)
 
@@ -50,11 +50,12 @@ Then open the address it prints (`http://127.0.0.1:8765/`). The small server onl
 
 ## Set the look (owner only)
 
-The public page has no settings button. Its colours and type come from one file, `look.css`, loaded after the Fournee base styles (empty means the Fournee defaults). Only the owner sets it, from a private editor that is never deployed:
+The public page has no settings button. Its colours and type come from one stylesheet, `look.css`, loaded after the Fournee base styles (empty means the Fournee defaults). Only the owner sets it:
 
-- Double-click `_for-ezra/set-look.cmd`. It starts a small local server (127.0.0.1 only), opens Chrome on `admin/`, and stops the server when you close that window.
-- In the editor, the Fournee settings button (top right) opens the right-hand drawer with the four steps. The page behind it changes live; closing without Publish puts the published look back; Publish writes `look.css` (and `look.json`, to carry on editing) into this folder.
-- Commit `look.css` and `look.json`, then deploy as usual. `node scripts/make-site.mjs` builds the folder to deploy (`dist/site`): it leaves out `admin/`, the panel scripts and every font the look does not use.
+- **Online (the usual way):** the private tools admin (a separate, owner-only site behind Cloudflare Access) saves the look into a Cloudflare KV store. On the deployed site, `functions/look.css.js` and `functions/look.json.js` serve that saved look from the same address, or the static `look.css` in this folder when nothing is saved. A save shows on the live page within about a minute; no deploy is needed. The function code is `edge/look-serve.js` (an exact copy of the one in the tools admin).
+- **Locally:** double-click `_for-ezra/set-look.cmd`. It starts a small local server (127.0.0.1 only), opens Chrome on `admin/`, and stops the server when you close that window. Publish writes `look.css` (and `look.json`) into this folder; commit them and deploy. This becomes the fallback the online look replaces.
+- `node scripts/make-site.mjs` builds the folder to deploy (`dist/site`): it leaves out `admin/`, the panel scripts, `functions/` and `edge/`, and ships the whole font library (about 7 MB, each folder with its licence) so a look saved online can use any face.
+- Deploy from this folder so wrangler finds `functions/` and `wrangler.toml` (which binds the KV store as `LOOK`): `npx wrangler pages deploy dist/site --project-name model-smoother --branch main` (use `--branch preview` to try it first).
 - Panel files and the font library are copied from Fournee by `npm run vendor:fournee` (commit in `vendor/FOURNEE-VERSION.txt`); never edit them.
 
 ## Develop and test

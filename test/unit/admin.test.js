@@ -83,7 +83,7 @@ test('/admin/ is served by the admin server only, and with the editor policy', a
   } finally { server.close(); }
 });
 
-test('what gets deployed has no admin page, no panel and only the fonts in use', () => {
+test('what gets deployed has no admin page, no panel, no server code, and the whole font library', () => {
   const out = join(scratch(), 'site');
   try {
     makeSite(out);
@@ -92,15 +92,16 @@ test('what gets deployed has no admin page, no panel and only the fonts in use',
     assert.deepEqual(all.filter(f => /^admin(\/|$)/.test(f) || /(^|\/)admin\.(js|css)$/.test(f)), [], 'no admin files');
     assert.deepEqual(all.filter(f => /panel\//.test(f) || /(^|\/)(steps|apply|shell)\.js$/.test(f)), [], 'no panel scripts');
     assert.deepEqual(all.filter(f => /^(look\.json|\.|__save)/.test(f) && f !== '_headers'), [], 'no editor state');
-    assert.ok(!all.some(f => /^scripts\/|^test\/|^tools\/|^node_modules\//.test(f)), 'no build or test files');
-    const fonts = [...new Set(all.filter(f => f.startsWith('vendor/fournee/fonts/')).map(f => f.split('/')[3]))].sort();
-    assert.deepEqual(fonts, ['inter', 'jetbrains-mono']);
+    assert.ok(!all.some(f => /^scripts\/|^test\/|^tools\/|^node_modules\/|^functions\/|^edge\/|^wrangler\.toml$/.test(f)), 'no build, test or function files');
+    const fonts = new Set(all.filter(f => f.startsWith('vendor/fournee/fonts/')).map(f => f.split('/')[3]));
+    const library = readdirSync(join(repo, 'vendor/fournee/fonts'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
+    assert.ok(library.length > 2 && library.every(d => fonts.has(d)), 'every face in the library ships, so a look saved online can use it');
     assert.ok(all.includes('vendor/fournee/fonts/inter/LICENSE.txt'), 'font licence travels with the font');
     for (const f of all.filter(f => /\.html$/.test(f))) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), /admin|panel\.js|steps\.js/, f);
   } finally { rmSync(dirname(out), { recursive: true, force: true }); }
 });
 
-test('the deploy script copies only the fonts a published look names', () => {
+test('the deploy script copies every font folder with its licence, and never admin/', () => {
   const root = scratch(), out = join(scratch(), 'site');
   try {
     for (const [p, t] of [['index.html', '<html></html>'], ['look.css', '@font-face{src:url("vendor/fournee/fonts/lora/lora.woff2")}'], ['vendor/fournee/dist/fontdant-fonts.css', ''],
@@ -109,7 +110,7 @@ test('the deploy script copies only the fonts a published look names', () => {
     }
     makeSite(out, root);
     assert.ok(existsSync(join(out, 'vendor/fournee/fonts/lora/lora.woff2')) && existsSync(join(out, 'vendor/fournee/fonts/lora/LICENSE.txt')));
-    assert.ok(!existsSync(join(out, 'vendor/fournee/fonts/zilla')) && !existsSync(join(out, 'admin')));
+    assert.ok(existsSync(join(out, 'vendor/fournee/fonts/zilla/zilla.woff2')) && !existsSync(join(out, 'admin')));
   } finally { rmSync(root, { recursive: true, force: true }); rmSync(dirname(out), { recursive: true, force: true }); }
   assert.throws(() => makeSite(repo), /must not be the repo/);
 });

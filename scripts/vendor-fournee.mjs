@@ -69,6 +69,6 @@ if (process.argv[1] && join(process.argv[1]) === fileURLToPath(import.meta.url))
     `Source: ${src} (fournee/fournee)\n` +
     `Files: dist/ (frosting.css, fontdant.css, fontdant-fonts.css), fonts/ (the whole font library, each folder with its licence), panel/ (${PANEL_SCRIPTS.length} scripts in load order, ${PANEL_STYLES.length} stylesheets, metrics.js), LICENSE\n` +
     `Fonts: SIL Open Font Licence 1.1 and similar open licences, one LICENSE.txt per folder under fonts/ (see NOTICE). Do not edit these files; re-run this script.\n` +
-    `Deploy: only dist/ and the fonts a published look uses go to the public site; panel/ and the rest of fonts/ stay in the repo (scripts/make-site.mjs).\n`);
+    `Deploy: dist/ and the whole fonts/ library go to the public site (a look saved in the tools admin may use any face); panel/ stays in the repo (scripts/make-site.mjs).\n`);
   console.log('Fournee vendored from', sha.slice(0, 7));
 }

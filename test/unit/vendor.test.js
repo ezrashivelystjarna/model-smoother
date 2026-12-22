@@ -27,14 +27,23 @@ test('Fournee files are the recorded commit, unedited', () => {
     assert.equal(read(mine).replace(/\r/g, ''), git(FOURNEE, 'show', `${sha}:${theirs}`).replace(/\r/g, ''), mine);
 });
 
-test('the settings panel files are the recorded commit, unedited, and in load order', async () => {
-  const { PANEL_SCRIPTS, PANEL_STYLES, PANEL_EXTRAS } = await import('../../scripts/vendor-fournee.mjs');
+test('the settings panel is Fournee\'s own list at the recorded commit, unedited, and loaded through FourneePanel.load', () => {
   const sha = read('vendor/FOURNEE-VERSION.txt').match(/\(([0-9a-f]{40})\)/)?.[1]; assert.ok(sha);
-  const loaded = read('admin/admin.js').match(/const SCRIPTS = \[([\s\S]*?)\];/)[1].match(/'([^']+)'/g).map(s => s.slice(1, -1));
-  assert.deepEqual(loaded, PANEL_SCRIPTS.map(([, to]) => to.replace(/\.js$/, '')), 'admin.js loads the scripts in the vendored order');
-  for (const [, to] of [...PANEL_SCRIPTS, ...PANEL_STYLES, ...PANEL_EXTRAS]) assert.ok(existsSync(join(root, 'vendor/fournee/panel', to)), to);
+  const stamp = read('vendor/fournee/panel/FOURNEE_VERSION').trim();
+  assert.match(stamp, /^\d+\.\d+\.\d+ [0-9a-f]{7}$/, 'FOURNEE_VERSION is "<version> <commit>", never +dirty');
+  assert.equal(stamp.split(' ')[1], sha.slice(0, 7), 'FOURNEE_VERSION and FOURNEE-VERSION.txt name the same commit');
+  assert.ok(read('vendor/FOURNEE-VERSION.txt').startsWith('Fournee ' + stamp + ' '), 'FOURNEE-VERSION.txt starts with the version stamp');
+  const list = JSON.parse(read('vendor/fournee/panel/panel-files.json'));
+  for (const n of [...list.scripts, ...list.styles, ...list.extras]) assert.ok(existsSync(join(root, 'vendor/fournee/panel', n)), n);
+  for (const n of ['load-panel.js', 'apply.js', 'metrics.js']) assert.ok(list.extras.includes(n), n);
+  const admin = read('admin/admin.js');
+  assert.match(admin, /script\('load-panel\.js'\)/); assert.match(admin, /FourneePanel\.load\(PANEL\.href\)/); assert.match(admin, /script\('apply\.js'\)/);
+  assert.doesNotMatch(admin, /const SCRIPTS = \[/, 'admin.js keeps no list of Fournee files of its own');
   if (!existsSync(join(FOURNEE, '.git'))) return;
-  for (const [from, to] of [...PANEL_SCRIPTS, ...PANEL_STYLES, ...PANEL_EXTRAS])
+  const theirs = JSON.parse(git(FOURNEE, 'show', `${sha}:delivery/panel-files.json`));
+  const names = k => theirs[k].map(([, as]) => as);
+  assert.deepEqual([list.scripts, list.styles, list.extras], [names('scripts'), names('styles'), names('extras')], 'the copy follows Fournee\'s list');
+  for (const [from, to] of [...theirs.scripts, ...theirs.styles, ...theirs.extras])
     assert.equal(read('vendor/fournee/panel/' + to).replace(/\r/g, ''), git(FOURNEE, 'show', `${sha}:${from}`).replace(/\r/g, ''), to);
 });
 

@@ -17,6 +17,10 @@
     "test:admin": "node test/admin.e2e.mjs",
     "test": "node scripts/build.mjs && node --test \"test/unit/*.test.js\" test/text.test.js && node test/e2e.mjs && node test/admin.e2e.mjs"
   },
+  "fournee": {
+    "update": "npm run vendor:fournee",
+    "test": "npm test"
+  },
   "devDependencies": {
     "esbuild": "0.28.2",
     "lighthouse": "13.9.1",

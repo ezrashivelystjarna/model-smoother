@@ -1,5 +1,5 @@
-Fournee copied from commit 6ec446e (6ec446ecea9333d9d49769c4a637c4427b798278) on 2026-12-21
+Fournee 1.8.0 eb9cfcc · copied from commit eb9cfcc (eb9cfcc6587c279bd5cd5be6e9cbabad995db794) on 2026-12-22
 Source: C:/dev/GitHub/fournee (fournee/fournee)
-Files: dist/ (frosting.css, fontdant.css, fontdant-fonts.css), fonts/ (the whole font library, each folder with its licence), panel/ (22 scripts in load order, 4 stylesheets, metrics.js), LICENSE
+Files: dist/ (frosting.css, fontdant.css, fontdant-fonts.css), fonts/ (the whole font library, each folder with its licence), panel/ (24 scripts in load order, 5 stylesheets, 4 extras, from Fournee's delivery/panel-files.json), LICENSE and NOTICE (Apache-2.0)
 Fonts: SIL Open Font Licence 1.1 and similar open licences, one LICENSE.txt per folder under fonts/ (see NOTICE). Do not edit these files; re-run this script.
 Deploy: dist/ and the whole fonts/ library go to the public site (a look saved in the tools admin may use any face); panel/ stays in the repo (scripts/make-site.mjs).

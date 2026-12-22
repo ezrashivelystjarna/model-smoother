@@ -23,7 +23,7 @@ export function makeSite(out, root = repo) {
   put('samples');
   for (const f of ['FOURNEE-VERSION.txt', 'LIBS-VERSION.txt']) put('vendor/' + f);
   for (const lib of ['smoothing-core', 'three', 'three-mesh-bvh']) put('vendor/' + lib, p => !/node_modules/.test(p));
-  put('vendor/fournee/dist'); put('vendor/fournee/LICENSE');
+  put('vendor/fournee/dist'); put('vendor/fournee/LICENSE'); put('vendor/fournee/NOTICE');
 
   // the whole font library, each folder with its licence and source note
   put('vendor/fournee/fonts');

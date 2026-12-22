@@ -12,10 +12,9 @@
 .fk-btn svg { width: 1.5rem; height: 1.5rem; }
 
 /* the drawer on the right, with the dimmed page behind it */
-.fk-scrim { position: fixed; inset: 0; z-index: 1000; background: var(--fr-scrim); }
 .fk-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1001; display: flex; flex-direction: column; max-width: 100%;
              width: var(--fk-width, 840px); background: var(--fr-surface); color: var(--fr-text); border-left: 1px solid var(--fr-border); }
-.fk-scrim[hidden], .fk-drawer[hidden] { display: none; }
+.fk-drawer[hidden] { display: none; }
 .fk-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--fr-border); }
 .fk-head h2 { margin: 0; }
 .fk-close { min-width: 2rem; height: 2rem; padding: 0 0.5rem; color: var(--fr-text); background: transparent; border: 1px solid var(--fr-control-border); border-radius: 0.375rem; cursor: pointer; }

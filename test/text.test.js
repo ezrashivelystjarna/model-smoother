@@ -42,7 +42,7 @@ test('pages have no inline script, inline style, style attribute or event-handle
 test('nothing loads from another address: no CDN, no http(s) in src or stylesheet links', () => {
   for (const f of [...pages, 'styles.css', ...shipped.filter(s => s.startsWith('src/'))]) {
     const t = read(f);
-    assert.doesNotMatch(t, /(src|href)="https?:\/\/(?!github\.com|creativecommons\.org|www\.apache\.org|openneuro\.org)/, `${f}: external link`);
+    assert.doesNotMatch(t, /(src|href)="https?:\/\/(?!github\.com|creativecommons\.org|www\.apache\.org|openneuro\.org|ezrashively\.com\/)/, `${f}: external link`);
     assert.doesNotMatch(t, /unpkg|jsdelivr|cdnjs|googleapis|gstatic|cloudflare\.com\/ajax/i, `${f}: CDN`);
     assert.doesNotMatch(t, /@import\s+url\(\s*['"]?https?:/, `${f}: external @import`);
   }

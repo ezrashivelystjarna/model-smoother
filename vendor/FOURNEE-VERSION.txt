@@ -1,4 +1,4 @@
-Fournee 1.9.0 a4f676c · copied from commit a4f676c (a4f676c5bf7070c9e3feb613c9f61389b2332e20) on 2026-12-25
+Fournee 1.9.1 d9488c4 · copied from commit d9488c4 (d9488c4e6b4193fa38eb7a17beca06bbb13aee1b) on 2026-12-25
 Source: C:/dev/GitHub/fournee (fournee/fournee)
 Files: dist/ (frosting.css, fontdant.css, fontdant-fonts.css), fonts/ (the whole font library, each folder with its licence), panel/ (25 scripts in load order, 5 stylesheets, 4 extras, from Fournee's delivery/panel-files.json), LICENSE and NOTICE (Apache-2.0)
 Fonts: SIL Open Font Licence 1.1 and similar open licences, one LICENSE.txt per folder under fonts/ (see NOTICE). Do not edit these files; re-run this script.
